@@ -41,7 +41,11 @@
             window.parametersModel = panel;
             panel.buttons.push({
                 text: 'Export',
-                onClick: async () => {
+                onClick: async (args) => {
+                    const validation = args.validationGroup.validate();
+                    const result = validation.status === 'pending' ? await validation.complete : validation;
+                    if (!result.isValid)
+                        return;
                     const data = sender.SerializeParametersState();
                     await ExportReport(data);
                 }
