@@ -18,7 +18,7 @@ Parameter Panel layout is created in code in the report class constructor using 
 
 A model for the standalone Report Parameters Panel component is created in the **ParametersPanel** controller action on the server. The model contains a report instance with necessary layout information (which is subsequently retrieved by the standalone Report Parameters Panel). Parameters Panel layout information is stored in the [XtraReport.ParameterPanelLayoutItems](https://docs.devexpress.com/XtraReports/DevExpress.XtraReports.UI.XtraReport.ParameterPanelLayoutItems) collection.
 
-Client-side JavaScript code adds an Export button to the standalone Report Parameters Panel component. When the user clicks the button, a request to the **ExportReport** controller action is executed, and the resulting PDF file is sent to the client.
+Client-side JavaScript code adds an Export button to the standalone Report Parameters Panel component. When the user clicks the button, the click handler validates parameter values. If all values are valid, a request to the **ExportReport** controller action is executed, and the resulting PDF file is sent to the client.
 
 ## Files to Review
 
